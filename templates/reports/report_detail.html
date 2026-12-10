@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ report.title }} · Workshop Log{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="{% url 'report-list' %}">All reports</a></p>
+  <h1>{{ report.title }}</h1>
+  <p class="report-date">Updated <time datetime="{{ report.updated_at|date:'c' }}">{{ report.updated_at|date:"j M Y" }}</time></p>
+
+  <section class="fault">
+    <h2>Fault description</h2>
+    {{ report.fault_description|linebreaks }}
+  </section>
+
+  <section class="paper-note">
+    <h2>Private handover note</h2>
+    {% if private_note %}
+      <p class="note-text">{{ private_note }}</p>
+    {% else %}
+      <p class="muted">No note added.</p>
+    {% endif %}
+  </section>
+
+  <div class="actions">
+    <a class="paper-btn" href="{% url 'report-update' report.pk %}">Edit report</a>
+    <a class="danger-link" href="{% url 'report-delete' report.pk %}">Delete report</a>
+  </div>
+{% endblock %}

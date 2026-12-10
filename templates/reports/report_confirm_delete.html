@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Delete report · Workshop Log{% endblock %}
+{% block content %}
+  <h1>Delete “{{ report.title }}”?</h1>
+  <p>This permanently deletes the report and its private note.</p>
+
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <button class="paper-btn danger" type="submit">Delete report</button>
+    <a href="{% url 'report-detail' report.pk %}">Cancel</a>
+  </form>
+{% endblock %}

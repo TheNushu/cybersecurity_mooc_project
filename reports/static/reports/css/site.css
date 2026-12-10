@@ -1,0 +1,291 @@
+:root {
+  color-scheme: light;
+  --canvas: #faf8f1;
+  --paper: #fffefa;
+  --ink: #292b24;
+  --muted: #585b50;
+  --line: #c9c7bc;
+  --pencil: #77786b;
+  --accent: #315846;
+  --accent-dark: #244333;
+  --note: #f5efd9;
+  --danger: #882e26;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: .17em;
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+h1, h2, p {
+  margin: 0 0 .85rem;
+}
+
+h1, h2, .wordmark {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.85rem);
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+.shell {
+  width: min(45rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav, .account, .page-heading, .search-controls, .actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem 1rem;
+}
+
+.site-nav, .page-heading {
+  justify-content: space-between;
+}
+
+.site-nav, .account, .page-heading, .actions {
+  flex-wrap: wrap;
+}
+
+.site-nav {
+  padding-block: .9rem;
+}
+
+.wordmark {
+  color: var(--ink);
+  font-size: 1.45rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.wordmark:hover {
+  text-decoration: underline;
+}
+
+.username, .report-date, .muted, .helptext {
+  color: var(--muted);
+}
+
+.username {
+  max-width: 13rem;
+}
+
+.link-button {
+  padding: .3rem 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+
+main {
+  padding-block: clamp(1.75rem, 6vw, 3.25rem) 3rem;
+}
+
+.page-heading {
+  margin-bottom: 1.5rem;
+}
+
+.page-heading h1 {
+  margin: 0;
+}
+
+/* Asymmetric border radii adapted from PaperCSS v1.9.2 (ISC).
+   See THIRD_PARTY_NOTICES.md. */
+.paper-btn {
+  display: inline-block;
+  max-width: 100%;
+  padding: .5rem .85rem;
+  border: 2px solid var(--pencil);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.paper-btn:hover {
+  border-color: var(--accent);
+  background: #edf2e8;
+}
+
+.paper-btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.paper-btn.primary:hover {
+  background: var(--accent-dark);
+}
+
+.paper-btn.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.paper-btn.danger:hover {
+  background: #faeae4;
+}
+
+.paper-sheet, .paper-note {
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--pencil);
+}
+
+.paper-sheet {
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: var(--paper);
+}
+
+.paper-note {
+  border-radius: 125px 10px 20px 185px / 25px 205px 205px 25px;
+  background: var(--note);
+}
+
+.paper-note p:last-child {
+  margin-bottom: 0;
+}
+
+.note-text {
+  white-space: pre-wrap;
+}
+
+.search-form {
+  margin-bottom: 1.5rem;
+}
+
+.search-controls {
+  column-gap: .6rem;
+}
+
+.search-controls input {
+  flex: 1;
+  min-width: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: .3rem;
+  font-weight: 600;
+}
+
+input[type="text"], input[type="password"], textarea {
+  width: 100%;
+  padding: .55rem .65rem;
+  border: 1px solid var(--pencil);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+}
+
+.report, .empty-state {
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.report h2, .report p {
+  margin-bottom: .35rem;
+}
+
+.report-date {
+  font-size: .875rem;
+}
+
+.report .report-date {
+  margin-bottom: 0;
+}
+
+.back-link {
+  margin-bottom: 1.1rem;
+}
+
+.fault, .paper-note {
+  margin-top: 1.5rem;
+}
+
+.actions, .stacked-form, .auth-switch {
+  margin-top: 1rem;
+}
+
+.auth-page {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.stacked-form > p {
+  margin-bottom: .9rem;
+}
+
+.helptext {
+  display: block;
+  margin-top: .3rem;
+  font-size: .875rem;
+}
+
+.stacked-form ul {
+  margin-top: .35rem;
+  padding-left: 1.35rem;
+  font-size: .875rem;
+}
+
+.form-error, .errorlist, .danger-link, .danger-link:hover {
+  color: var(--danger);
+}
+
+.form-error, .errorlist {
+  font-weight: 600;
+}
+
+@media (max-width: 32rem) {
+  .site-nav {
+    gap: .5rem 1rem;
+  }
+
+  .account {
+    gap: .35rem .65rem;
+  }
+}

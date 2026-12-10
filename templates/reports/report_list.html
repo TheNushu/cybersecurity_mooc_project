@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Your reports · Workshop Log{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>Your equipment reports</h1>
+    <a class="paper-btn primary" href="{% url 'report-create' %}">New report</a>
+  </div>
+
+  <form method="get" role="search" class="search-form">
+    <label for="search">Search by title</label>
+    <div class="search-controls">
+      <input id="search" type="text" name="q" value="{{ query }}">
+      <button class="paper-btn" type="submit">Search</button>
+      {% if query %}<a href="{% url 'report-list' %}">Clear</a>{% endif %}
+    </div>
+  </form>
+
+  <div class="report-list">
+    {% for report in reports %}
+      <article class="report">
+        <h2><a href="{% url 'report-detail' report.pk %}">{{ report.title }}</a></h2>
+        <p>{{ report.fault_description|truncatewords:30 }}</p>
+        <p class="report-date">Updated <time datetime="{{ report.updated_at|date:'c' }}">{{ report.updated_at|date:"j M Y" }}</time></p>
+      </article>
+    {% empty %}
+      <p class="empty-state">{% if query %}No reports match “{{ query }}”.{% else %}Your log is empty. Add a report when something needs fixing.{% endif %}</p>
+    {% endfor %}
+  </div>
+{% endblock %}

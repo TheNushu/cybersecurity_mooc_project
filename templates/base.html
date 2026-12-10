@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Workshop Log{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'reports/css/site.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell site-nav" aria-label="Main navigation">
+      <a class="wordmark" href="{% url 'report-list' %}">Workshop Log</a>
+      {% if user.is_authenticated %}
+        <div class="account">
+          <span class="username">{{ user.username }}</span>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="link-button">Sign out</button>
+          </form>
+        </div>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="shell">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
