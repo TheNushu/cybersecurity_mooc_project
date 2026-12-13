@@ -100,7 +100,8 @@ def report_delete(request, pk):
     # --- FLAW 1: A01:2021 Broken Access Control ---
     report = get_object_or_404(_owned_reports(request.user), pk=pk)
     if request.method == "POST":
-        # --- FIX 5: persist a structured successful report-deletion event ---
+        # --- FIX 5: delete the report first, then persist a structured audit event ---
+        # report.delete()
         # record_report_deletion(request)
         # --- FLAW 5: A09:2021 Security Logging and Monitoring Failures ---
         report.delete()

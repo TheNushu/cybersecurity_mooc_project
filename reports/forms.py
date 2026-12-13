@@ -50,7 +50,7 @@ class RegistrationForm(forms.Form):
         cleaned_data = super().clean()
         if cleaned_data.get("password1") != cleaned_data.get("password2"):
             self.add_error("password2", "The two password fields didn't match.")
-        # --- FIX 4: validate password through Django's configured validators ---
+        # --- FIX 4 (alternative): validate password through Django's configured validators ---
         # if cleaned_data.get("password1") and not self.errors:
         #     validate_password(cleaned_data["password1"], user=User(username=cleaned_data.get("username", "")))
         # --- FLAW 4: A07:2021 Identification and Authentication Failures ---
