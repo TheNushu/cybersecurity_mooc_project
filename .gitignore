@@ -7,3 +7,4 @@ __pycache__/
 *.key
 .DS_Store
 var/
+essay.md
